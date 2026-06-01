@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <title>الدليل التقني المتكامل | Git & GitHub للفرق والمطورين</title>
+    <meta name="description" content="مرجع تقني شامل وعملي لإعداد نظام Git ومنصة GitHub وإدارتهما داخل فرق العمل لحماية الكود وتنسيق العمل دون تداخل.">
+    <meta name="keywords" content="Git, GitHub, دليل جيت, أوامر جيت, إدارة الفرق البرمجية, برمجة, مطورين, التحكم في الإصدارات, المطور العربي">
+    <meta name="author" content="GitHub Contributor">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="الدليل التقني المتكامل | Git & GitHub للفرق والمطورين">
+    <meta property="og:description" content="مرجع تقني شامل وعملي لإعداد نظام Git ومنصة GitHub وإدارتهما داخل فرق العمل لحماية الكود.">
+    <meta property="og:image" content="https://opengraph.githubassets.com/1/github/docs">
+    <meta property="og:locale" content="ar_EG">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="الدليل التقني المتكامل | Git & GitHub للفرق البرمجية">
+    <meta name="twitter:description" content="أوامر Git الأساسية والمتقدمة وكيفية تنسيق العمل اليومي للفريق لتقليل تضارب الأكواد (Conflicts).">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0a2b3e;
+            --secondary-color: #0f3b4f;
+            --accent-color: #2b9a5e;
+            --accent-hover: #1f7a4a;
+            --bg-gradient: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+            --text-main: #1a2c3e;
+            --code-bg: #0e1e2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.02);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        header.hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 3.5rem 2.5rem;
+            color: white;
+            border-bottom: 5px solid var(--accent-color);
+            position: relative;
+        }
+
+        header.hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        header.hero h1 i {
+            background: var(--accent-color);
+            padding: 0.7rem;
+            border-radius: 1.2rem;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 15px rgba(43, 154, 94, 0.3);
+        }
+
+        header.hero p {
+            font-size: 1.2rem;
+            margin-top: 1.2rem;
+            opacity: 0.9;
+            max-width: 85%;
+            border-right: 4px solid var(--accent-color);
+            padding-right: 1.2rem;
+            font-weight: 300;
+        }
+
+        main.content {
+            padding: 2.5rem;
+        }
+
+        .section-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e9edf2;
+            overflow: hidden;
+        }
+
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.08);
+            border-color: #cbdde9;
+        }
+
+        .card-header {
+            background: #f8fafd;
+            padding: 1.2rem 2rem;
+            border-bottom: 2px solid #e4e9f0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .card-header i.header-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            background: #e9f4ef;
+            padding: 0.6rem;
+            border-radius: 12px;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f4e6e;
+        }
+
+        .card-header .badge {
+            background: #eef2ff;
+            color: #1f6392;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .card-body p {
+            margin-bottom: 1rem;
+            color: #3e566d;
+        }
+
+        /* تحسين مظهر سطر الأوامر المستقل */
+        .code-block {
+            background: var(--code-bg);
+            color: #e2f0fa;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            direction: ltr;
+            text-align: left;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin: 1.2rem 0;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .inline-code {
+            background: #eef2f7;
+            color: #c7254e;
+            font-family: 'Consolas', monospace;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .step-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .step-list li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .step-list li i {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-top: 0.2rem;
+            min-width: 1.8rem;
+            text-align: center;
+        }
+
+        .tip-note {
+            background: #fff9e6;
+            border-right: 5px solid #f4b942;
+            padding: 1.2rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            color: #6a5319;
+        }
+
+        .golden-tip {
+            background: #eafaf1;
+            border-right: 5px solid var(--accent-color);
+            padding: 1.2rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to left, #d4dee8, transparent);
+        }
+
+        /* زر نسخ احترافي يتموضع بشكل ممتاز داخل الأسطر البرمجية */
+        .code-container {
+            position: relative;
+        }
+
+        button.copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #a5c1d6;
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        button.copy-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .branch-advice {
+            background: #f0f6ff;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            border: 1px solid #cde3f0;
+        }
+
+        .btn-demo {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 2rem;
+            padding: 0.6rem 1.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(43, 154, 94, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-demo:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        footer.footer-glow {
+            background: #f0f4f9;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #dee4ec;
+            color: #3f627c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* الشاشات الصغيرة والهواتف */
+        @media (max-width: 768px) {
+            body { padding: 1rem 0.5rem; }
+            header.hero { padding: 2rem 1.5rem; }
+            header.hero h1 { font-size: 1.8rem; }
+            header.hero p { max-width: 100%; font-size: 1rem; }
+            main.content { padding: 1.2rem; }
+            .card-header { padding: 1rem 1.2rem; }
+            .card-header h2 { font-size: 1.2rem; }
+            .card-header .badge { margin-right: 0; margin-top: 0.5rem; width: 100%; }
+            .card-body { padding: 1.2rem; }
+            button.copy-btn { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="hero">
+        <h1>
+            <i class="fab fa-git-alt" aria-hidden="true"></i> 
+            الدليل التقني المتكامل | Git & GitHub للفرق
+        </h1>
+        <p>المرجع الهندسي الموحد لتهيئة الأنظمة، حماية الشيفرة المصدرية (Source Code)، وإدارة دورة التطوير اليومية بإنتاجية وبدون تعارضات.</p>
+    </header>
+
+    <main class="content">
+        
+        <section class="section-card">
+            <div class="card-header">
+                <i class="fas fa-laptop-code header-icon" aria-hidden="true"></i>
+                <h2>الجزء الأول: الإعداد والتهيئة للمرة الأولى</h2>
+                <div class="badge"><i class="fas fa-user-check"></i> لكل مطور بالفريق</div>
+            </div>
+            <div class="card-body">
+                <p><strong>يتعين على كل مهندس برمجيات تنفيذ هذه الخطوات على بيئته المحلية مرة واحدة فقط لتوحيد سجل التغييرات:</strong></p>
+                <ul class="step-list">
+                    <li><i class="fab fa-windows"></i> <span><strong>ويندوز:</strong> قم بتحميل الحزمة الرسمية من <span class="inline-code">git-scm.com</span> مع اعتماد مفسر الأوامر Git Bash.</span></li>
+                    <li><i class="fab fa-apple"></i> <span><strong>ماك:</strong> افتح نافذة Terminal ونفّذ الأمر المباشر للتحميل: <span class="inline-code">xcode-select --install</span></span></li>
+                    <li><i class="fab fa-linux"></i> <span><strong>لينكس:</strong> عبر مدير الحزم الخاص بتوزيعتك: <span class="inline-code">sudo apt install git</span></span></li>
+                </ul>
+                
+                <div class="tip-note">
+                    <i class="fas fa-id-card"></i> <strong>🔑 تعريف الهوية الرقمية (حاسم لتعقب التعديلات بدقة):</strong><br>
+                    افتح واجهة الأوامر واكتب الإعدادات العامة التالية مستبدلاً البيانات الافتراضية بحساب GitHub الحقيقي الخاص بك:
+                </div>
+                
+                <div class="code-container">
+                    <pre class="code-block"><code>git config --global user.name "Your True Name"
+git config --global user.email "your.email@example.com"</code></pre>
+                    <button class="copy-btn" data-copy='git config --global user.name "Your Name"&#10;git config --global user.email "your.email@example.com"'><i class="far fa-copy"></i> نسخ الأوامر</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="card-header">
+                <i class="fas fa-cloud-upload-alt header-icon" aria-hidden="true"></i>
+                <h2>الجزء الثاني: تهيئة المستودع ورفعه للسحاب</h2>
+                <div class="badge"><i class="fas fa-user-tie"></i> مدير المشروع / Team Leader</div>
+            </div>
+            <div class="card-body">
+                <p><strong>يتم تنفيذ هذه الهيكلية البرمجية من قِبل مسؤول النظام أو مؤسس المشروع لمرة واحدة فقط:</strong></p>
+                
+                <div class="tip-note">
+                    <i class="fas fa-eye-slash"></i> <strong>تصفية الملفات الحساسة والمؤقتة:</strong> أنشئ ملفاً باسم <span class="inline-code">.gitignore</span> في جذر المشروع واكتب داخله مسارات الملفات التي لا ترغب برفعها مثل:
+                </div>
+                <pre class="code-block" style="direction: ltr; text-align: left;"><code>node_modules/
+.env
+/dist
+.vs/
+.DS_Store</code></pre>
+
+                <p><strong>تهيئة المستودع المحلي وربطه:</strong></p>
+                <div class="code-container">
+                    <pre class="code-block"><code># 1. تحويل المجلد الحالي إلى مستودع جيت محلي
+git init
+
+# 2. إنشاء الفرع الرئيسي وتغيير مسماه إلى main
+git checkout -b main
+
+# 3. إدراج كافة ملفات المشروع في منطقة التحضير (Staging Area)
+git add .
+
+# 4. تسجيل أول لقطة برمجية للمشروع في السجل المحتمد
+git commit -m "Initial commit: إعداد هيكلية المشروع الأساسية"</code></pre>
+                    <button class="copy-btn" data-copy='git init&#10;git checkout -b main&#10;git add .&#10;git commit -m "Initial commit: إعداد هيكلية المشروع الأساسية"'><i class="far fa-copy"></i> نسخ خطوات التهيئة</button>
+                </div>
+
+                <div class="tip-note"><i class="fab fa-github"></i> <strong>الربط مع مستودع ريموت (Remote Repository) والرفع الأول:</strong></div>
+                <div class="code-container">
+                    <pre class="code-block"><code>git remote add origin https://github.com/username/repo.git
+git push -u origin main</code></pre>
+                    <button class="copy-btn" data-copy='git remote add origin https://github.com/username/repo.git&#10;git push -u origin main'><i class="far fa-copy"></i> نسخ أوامر الربط</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="card-header">
+                <i class="fas fa-users header-icon" aria-hidden="true"></i>
+                <h2>الجزء الثالث: انضمام المطورين وبدء التعاون</h2>
+                <div class="badge"><i class="fas fa-envelope"></i> صلاحيات الوصول</div>
+            </div>
+            <div class="card-body">
+                <p>يتوجه مدير المشروع إلى تبويب <span class="inline-code">Settings → Collaborators</span> في المستودع على GitHub ويقوم بإرسال دعوات رسمية لأعضاء الفريق. بعد قبول الدعوة، ينسخ كل مطور المشروع لجهازه عبر أمر المحاكاة:</p>
+                
+                <div class="code-container">
+                    <pre class="code-block"><code>git clone https://github.com/username/repo.git</code></pre>
+                    <button class="copy-btn" data-copy='git clone https://github.com/username/repo.git'><i class="far fa-copy"></i> نسخ الأمر</button>
+                </div>
+                <div class="branch-advice">
+                    <i class="fas fa-info-circle" style="color: #1f6392;"></i> <strong>ملاحظة هندسية:</strong> أمر <span class="inline-code">git clone</span> يتكفل بتحميل كافة الملفات، السجلات، والفروع مع بناء قناة اتصال تلقائية بالخادم السحابي المستهدف.
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="card-header">
+                <i class="fas fa-calendar-day header-icon" aria-hidden="true"></i>
+                <h2>الجزء الرابع: دورة وسير العمل اليومي الصارم للمطورين</h2>
+                <div class="badge"><i class="fas fa-clock"></i> روتين تفادي التعارضات</div>
+            </div>
+            <div class="card-body">
+                <div class="golden-tip">
+                    <i class="fas fa-arrow-down" style="color: var(--accent-color);"></i> <strong>📥 1. بداية ساعات العمل (جلب مزامنة الفريق الفورية):</strong><br>
+                    <span class="inline-code">git pull origin main</span> — نفذ هذا الأمر قبل لمس لوحة المفاتيح وكتابة سطر كود واحد للتأكد من بناء بيئتك فوق آخر تحديث للزملاء.
+                </div>
+                
+                <div class="golden-tip">
+                    <i class="fas fa-laptop-code" style="color: #2b709a;"></i> <strong>💻 2. التطوير البرمجي:</strong><br>
+                    اكتب الشيفرات البرمجية، حل المشكلات التقنية، وحقّق المزايا المطلوبة منك محلياً.
+                </div>
+                
+                <div class="golden-tip">
+                    <i class="fas fa-save" style="color: #c77a25;"></i> <strong>📤 3. نهاية المهمة أو انتهاء يوم العمل (توثيق ورفع الإنتاج):</strong><br>
+                    البروتوكول الثلاثي السريع لحفظ تقدمك بالسحاب:
+                </div>
+                
+                <div class="code-container">
+                    <pre class="code-block"><code>git add .
+git commit -m "Feature: تفعيل بوابة الدفع وإصلاح أخطاء استجابة الشاشات"
+git push origin main</code></pre>
+                    <button class="copy-btn" data-copy='git add .&#10;git commit -m "Feature: تفعيل بوابة الدفع وإصلاح أخطاء استجابة الشاشات"&#10;git push origin main'><i class="far fa-copy"></i> نسخ بروتوكول الرفع</button>
+                </div>
+                <div class="tip-note">
+                    <i class="fas fa-lightbulb"></i> <strong>توجيه احترافي:</strong> قم بتشغيل الأمر المستمر <span class="inline-code">git status</span> بشكل دوري لمراجعة ومعرفة حالة الملفات قبل تثبيتها.
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="card-header">
+                <i class="fas fa-gem header-icon" aria-hidden="true"></i>
+                <h2>✨ معايير الجودة البرمجية وتجنب المشاكل (Best Practices)</h2>
+                <div class="badge"><i class="fas fa-check-circle"></i> معايير احترافية</div>
+            </div>
+            <div class="card-body">
+                <ul class="step-list">
+                    <li><i class="fas fa-pen-alt"></i> <span><strong>رسائل Commit ذات دلالة:</strong> ابتعد نهائياً عن الكلمات العشوائية مثل <span class="inline-code">fix</span> أو <span class="inline-code">update</span>. اكتب رسالة تشرح ما قمت به بدقة: <span class="inline-code">git commit -m "Fix: معالجة ثغرة تسريب الذاكرة عند تسجيل الخروج"</span></span></li>
+                    <li><i class="fas fa-sync-alt"></i> <span><strong>استراتيجية الـ Pull المتتابع:</strong> إذا كان حجم الفريق كبيراً والعمل متداخلاً على ذات الملفات، عوّد نفسك على إجراء <span class="inline-code">git pull</span> عدة مرات في اليوم لتصغير فجوة التحديثات.</span></li>
+                    <li><i class="fas fa-shield-alt"></i> <span><strong>تأمين مفاتيح الـ API:</strong> لا ترفع الرموز السرية أو كلمات المرور البرمجية للسحاب مطلقاً، واعتمد على متغيرات البيئة المحلية (Environment Variables).</span></li>
+                </ul>
+                
+                <hr>
+                
+                <div id="advancedBranchSection">
+                    <div class="branch-advice">
+                        <i class="fab fa-git-alt" style="color: var(--accent-color);"></i> <strong>🚀 هل أنتم مستعدون للانتقال لآلية العمل بالفروع (Branches)؟</strong><br>
+                        تطوير الميزات في فروع مستقلة يعزل كود الإنتاج الرئيسي ويحمي مستودعكم من الأعطال المفاجئة. انقر أدناه لعرض مسار التحكم المتقدم بالفروع:
+                        <div style="margin-top: 15px;">
+                            <button id="showBranchesBtn" class="btn-demo"><i class="fas fa-code-branch"></i> استكشاف آلية الفروع المتقدمة</button>
+                        </div>
+                        
+                        <div id="branchDynamicPanel" style="display: none; margin-top: 20px; border-top: 1px solid #cde0ec; padding-top: 15px;">
+                            <div class="code-container">
+                                <pre class="code-block" style="background: #0a1c26;"><code># 1. إنشاء فرع جديد للميزة والانتقال الفوري له
+git checkout -b feature/analytics-dashboard
+
+# 2. بعد الانتهاء، رفع الفرع المستقل إلى الخادم لإتاحته للمراجعة
+git push -u origin feature/analytics-dashboard
+
+# 3. دمج التعديلات مع الفرع الرئيسي بعد اجتياز المراجعة والـ Pull Request
+git checkout main
+git pull origin main
+git merge feature/analytics-dashboard
+git push origin main
+
+# 4. تنظيف البيئة وحذف الفرع بعد انتهاء المهمة بنجاح
+git branch -d feature/analytics-dashboard</code></pre>
+                                <button class="copy-btn" data-copy='git checkout -b feature/analytics-dashboard&#10;git push -u origin feature/analytics-dashboard&#10;git checkout main&#10;git pull origin main&#10;git merge feature/analytics-dashboard&#10;git push origin main&#10;git branch -d feature/analytics-dashboard'><i class="far fa-copy"></i> نسخ مسار الفروع</button>
+                            </div>
+                            <div class="tip-note" style="margin-top: 1rem; background: #eef7fe; border-right-color: #2b709a; color: #1f4e6e;">
+                                <i class="fas fa-users"></i> <strong>أفضل ممارسة:</strong> تفعيل الفروع والمطالبة بـ <strong>Pull Request (PR)</strong> على جيتهاب يسمح بمراجعة الأكواد (Code Review) وضمان جودتها قبل الدمج النهائي في فرع الـ Main.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-glow">
+        <span><i class="fas fa-code-branch" aria-hidden="true"></i> المرجع التقني والبروتوكول الموحد للفرق البرمجية الاحترافية</span>
+    </footer>
+</div>
+
+<script>
+    // نظام نسخ الأوامر الذكي والمطور
+    document.querySelectorAll('.copy-btn').forEach(button => {
+        button.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const textToCopy = button.getAttribute('data-copy');
+            if (!textToCopy) return;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check" style="color: #fff;"></i> تم النسخ بنجاح!';
+                button.style.background = '#2b9a5e';
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.style.background = '';
+                }, 2000);
+            }).catch(() => {
+                alert("يرجى نسخ النص يدوياً، لم نتمكن من الوصول لصلاحية الحافظة");
+            });
+        });
+    });
+
+    // لوحة التحكم التفاعلية المتقدمة لعرض الفروع بسلاسة
+    const showBtn = document.getElementById('showBranchesBtn');
+    const branchPanel = document.getElementById('branchDynamicPanel');
+    if (showBtn && branchPanel) {
+        showBtn.addEventListener('click', () => {
+            if (branchPanel.style.display === 'none' || branchPanel.style.display === '') {
+                branchPanel.style.display = 'block';
+                showBtn.innerHTML = '<i class="fas fa-compress-alt"></i> إخفاء المسار المتقدم';
+                branchPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                branchPanel.style.display = 'none';
+                showBtn.innerHTML = '<i class="fas fa-code-branch"></i> استكشاف آلية الفروع المتقدمة';
+            }
+        });
+    }
+
+    // الـ Toast Notification السريع عند الضغط على الكود المضمن لتجربة مستخدم أفضل
+    const allGitCommands = document.querySelectorAll('.inline-code');
+    allGitCommands.forEach(el => {
+        el.style.cursor = 'pointer';
+        el.setAttribute('title', 'انقر لنسخ هذا الأمر سريعاً');
+        el.addEventListener('click', function() {
+            const cmd = this.innerText;
+            navigator.clipboard.writeText(cmd).then(() => {
+                const toast = document.createElement('div');
+                toast.innerText = `📋 تم نسخ: ${cmd}`;
+                toast.style.position = 'fixed';
+                toast.style.bottom = '30px';
+                toast.style.left = '30px';
+                toast.style.background = '#0e2a36';
+                toast.style.color = '#fff';
+                toast.style.padding = '10px 20px';
+                toast.style.borderRadius = '12px';
+                toast.style.fontSize = '0.9rem';
+                toast.style.zIndex = '9999';
+                toast.style.boxShadow = '0 10px 25px rgba(0,0,0,0.3)';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2500);
+            }).catch(()=>{});
+        });
+    });
+
+    // إضافة التاريخ التلقائي والمحدث في الفوتر لإضفاء طابع الحداثة على المرجع أمام محركات البحث
+    const footerDiv = document.querySelector('footer.footer-glow');
+    if (footerDiv) {
+        const dateSpan = document.createElement('span');
+        dateSpan.style.fontSize = '0.85rem';
+        dateSpan.style.background = 'rgba(10, 43, 62, 0.05)';
+        dateSpan.style.padding = '4px 12px';
+        dateSpan.style.borderRadius = '20px';
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long' };
+        const formatted = now.toLocaleDateString('ar-EG', options);
+        dateSpan.innerHTML = `<i class="far fa-calendar-check"></i> آخر تحديث للمرجع: ${formatted}`;
+        footerDiv.appendChild(dateSpan);
+    }
+</script>
+</body>
+</html>
